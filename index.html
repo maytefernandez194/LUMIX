@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LUMIX | Monitoreo Inteligente</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef9fb;
+    color:#12343b;
+}
+
+/* =========================
+   ENCABEZADO
+========================= */
+
+header{
+    background:linear-gradient(135deg,#006b7c,#00a7b8);
+    color:white;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 3px 15px rgba(0,0,0,.15);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+}
+
+.logo h1{
+    font-size:27px;
+}
+
+.logo p{
+    font-size:12px;
+    opacity:.9;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,.15);
+    padding:10px 15px;
+    border-radius:30px;
+}
+
+.status-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#48ff91;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container{
+    width:94%;
+    max-width:1250px;
+    margin:25px auto;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    background:white;
+    border-radius:22px;
+    padding:30px;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.hero-text{
+    max-width:700px;
+}
+
+.hero h2{
+    font-size:32px;
+    color:#006b7c;
+    margin-bottom:10px;
+}
+
+.hero p{
+    line-height:1.6;
+    color:#547078;
+}
+
+.robot{
+    font-size:90px;
+}
+
+/* =========================
+   TITULOS
+========================= */
+
+.section-title{
+    margin:28px 0 15px;
+    color:#006b7c;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 7px 20px rgba(0,0,0,.1);
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.icon{
+    width:43px;
+    height:43px;
+    border-radius:12px;
+    background:#e5f8fa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.card h3{
+    color:#527078;
+    font-size:14px;
+}
+
+.value{
+    font-size:30px;
+    font-weight:bold;
+    color:#006b7c;
+}
+
+.unit{
+    font-size:15px;
+    color:#6d858b;
+}
+
+.normal{
+    color:#119c65;
+    font-size:13px;
+    margin-top:8px;
+}
+
+.warning{
+    color:#d88b00;
+    font-size:13px;
+    margin-top:8px;
+}
+
+/* =========================
+   DOS COLUMNAS
+========================= */
+
+.two-columns{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+/* =========================
+   GPS
+========================= */
+
+.gps-box{
+    background:#dff6fa;
+    border-radius:15px;
+    padding:20px;
+    margin-top:10px;
+}
+
+.gps-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid rgba(0,100,120,.1);
+}
+
+.gps-row:last-child{
+    border-bottom:none;
+}
+
+/* =========================
+   BATERIA
+========================= */
+
+.battery{
+    width:100%;
+    height:18px;
+    background:#e5eeee;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:12px;
+}
+
+.battery-fill{
+    height:100%;
+    width:78%;
+    background:#17a56d;
+    border-radius:20px;
+}
+
+/* =========================
+   ESTADO
+========================= */
+
+.system-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid #edf1f2;
+}
+
+.system-row:last-child{
+    border-bottom:none;
+}
+
+.badge{
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.online{
+    background:#dff7ea;
+    color:#118052;
+}
+
+.offline{
+    background:#ffe5e5;
+    color:#b22d2d;
+}
+
+/* =========================
+   CAMARA
+========================= */
+
+.camera{
+    min-height:270px;
+    background:#122f35;
+    border-radius:16px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.camera-icon{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.camera button{
+    border:none;
+    background:#00a7b8;
+    color:white;
+    padding:11px 20px;
+    border-radius:25px;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+/* =========================
+   ALERTAS
+========================= */
+
+.alert{
+    border-left:5px solid #00a7b8;
+    background:#f4fbfc;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.alert-title{
+    font-weight:bold;
+    color:#006b7c;
+}
+
+.alert p{
+    color:#637b80;
+    font-size:13px;
+    margin-top:4px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    margin-top:35px;
+    background:#063f4b;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+footer h2{
+    margin-bottom:8px;
+}
+
+footer p{
+    opacity:.8;
+    font-size:13px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .two-columns{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+}
+
+@media(max-width:600px){
+
+    header{
+        padding:15px;
+    }
+
+    .logo h1{
+        font-size:22px;
+    }
+
+    .status{
+        font-size:11px;
+        padding:8px;
+    }
+
+    .container{
+        width:92%;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding:22px;
+    }
+
+    .hero h2{
+        font-size:25px;
+    }
+
+    .robot{
+        font-size:70px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<div class="logo">
+
+<div class="logo-icon">
+🪼
+</div>
+
+<div>
+<h1>LUMIX</h1>
+<p>Medusa robótica inteligente</p>
+</div>
+
+</div>
+
+<div class="status">
+
+<div class="status-dot"></div>
+
+<span>Sistema activo</span>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =========================
+     PRESENTACIÓN
+========================= -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h2>Monitoreo inteligente del agua 🌊</h2>
+
+<p>
+LUMIX es una propuesta de robot acuático inspirado en una medusa,
+diseñado para apoyar la recolección de residuos y el monitoreo
+de las condiciones del agua mediante sensores y tecnología
+inteligente.
+</p>
+
+</div>
+
+<div class="robot">
+🪼
+</div>
+
+</section>
+
+
+<!-- =========================
+     SENSORES
+========================= -->
+
+<h2 class="section-title">
+📊 Monitoreo en tiempo real
+</h2>
+
+
+<div class="grid">
+
+
+<!-- TEMPERATURA -->
+
+<div class="card">
+
+<div class="card-top">
+
+<div>
+<h3>Temperatura</h3>
+</div>
+
+<div class="icon">
+🌡️
+</div>
+
+</div>
+
+<div class="value">
+24.6 <span class="unit">°C</span>
+</div>
+
+<div class="normal">
+● Lectura normal
+</div>
+
+</div>
+
+
+<!-- TURBIDEZ -->
+
+<div class="card">
+
+<div class="card-top">
+
+<div>
+<h3>Turbidez</h3>
+</div>
+
+<div class="icon">
+🌊
+</div>
+
+</div>
+
+<div class="value">
+245 <span class="unit">RAW</span>
+</div>
+
+<div class="normal">
+● Sensor conectado
+</div>
+
+</div>
+
+
+<!-- PH -->
+
+<div class="card">
+
+<div class="card-top">
+
+<div>
+<h3>pH</h3>
+</div>
+
+<div class="icon">
+💧
+</div>
+
+</div>
+
+<div class="value">
+7.1
+</div>
+
+<div class="normal">
+● Dentro del rango
+</div>
+
+</div>
+
+
+<!-- BATERIA -->
+
+<div class="card">
+
+<div class="card-top">
+
+<div>
+<h3>Batería</h3>
+</div>
+
+<div class="icon">
+🔋
+</div>
+
+</div>
+
+<div class="value">
+78<span class="unit">%</span>
+</div>
+
+<div class="battery">
+
+<div class="battery-fill"></div>
+
+</div>
+
+<div class="normal">
+● Nivel adecuado
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     GPS + ENERGÍA
+========================= -->
+
+<div class="two-columns">
+
+
+<div class="card">
+
+<h2 class="section-title">
+📍 Ubicación GPS
+</h2>
+
+<div class="gps-box">
+
+<div class="gps-row">
+
+<span>Estado</span>
+
+<strong style="color:#119c65;">
+Conectado
+</strong>
+
+</div>
+
+<div class="gps-row">
+
+<span>Latitud</span>
+
+<strong>
+-12.056742
+</strong>
+
+</div>
+
+<div class="gps-row">
+
+<span>Longitud</span>
+
+<strong>
+-77.118524
+</strong>
+
+</div>
+
+<div class="gps-row">
+
+<span>Satélites</span>
+
+<strong>
+8
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2 class="section-title">
+☀️ Sistema energético
+</h2>
+
+<div class="system-row">
+
+<span>Panel solar</span>
+
+<span class="badge online">
+ACTIVO
+</span>
+
+</div>
+
+<div class="system-row">
+
+<span>Batería</span>
+
+<span class="badge online">
+78%
+</span>
+
+</div>
+
+<div class="system-row">
+
+<span>Sistema de carga</span>
+
+<span class="badge online">
+OPERATIVO
+</span>
+
+</div>
+
+<div class="system-row">
+
+<span>Alimentación ESP32</span>
+
+<span class="badge online">
+ESTABLE
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     ESTADO DEL ROBOT
+========================= -->
+
+<h2 class="section-title">
+⚙️ Estado de LUMIX
+</h2>
+
+
+<div class="card">
+
+
+<div class="system-row">
+
+<span>🧠 ESP32-CAM</span>
+
+<span class="badge online">
+CONECTADO
+</span>
+
+</div>
+
+
+<div class="system-row">
+
+<span>📍 GPS NEO-6M</span>
+
+<span class="badge online">
+CONECTADO
+</span>
+
+</div>
+
+
+<div class="system-row">
+
+<span>🌡️ DS18B20</span>
+
+<span class="badge online">
+CONECTADO
+</span>
+
+</div>
+
+
+<div class="system-row">
+
+<span>🌊 Sensor de turbidez</span>
+
+<span class="badge online">
+CONECTADO
+</span>
+
+</div>
+
+
+<div class="system-row">
+
+<span>💧 Sensor de pH</span>
+
+<span class="badge online">
+CONECTADO
+</span>
+
+</div>
+
+
+<div class="system-row">
+
+<span>⚙️ Motores</span>
+
+<span class="badge online">
+ESPERA
+</span>
+
+</div>
+
+
+<div class="system-row">
+
+<span>💦 Bombas</span>
+
+<span class="badge online">
+ESPERA
+</span>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     CÁMARA
+========================= -->
+
+<h2 class="section-title">
+📷 Cámara de LUMIX
+</h2>
+
+
+<div class="camera">
+
+<div>
+
+<div class="camera-icon">
+📷
+</div>
+
+<h2>ESP32-CAM</h2>
+
+<p>
+Cámara preparada para monitoreo visual
+</p>
+
+<button onclick="activarCamara()">
+Ver cámara
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     ALERTAS
+========================= -->
+
+<h2 class="section-title">
+🚨 Alertas del sistema
+</h2>
+
+
+<div class="card">
+
+
+<div class="alert">
+
+<div class="alert-title">
+🟢 Sistema operativo
+</div>
+
+<p>
+Todos los sistemas principales se encuentran funcionando.
+</p>
+
+</div>
+
+
+<div class="alert">
+
+<div class="alert-title">
+🔵 Monitoreo activo
+</div>
+
+<p>
+Los sensores están preparados para enviar información.
+</p>
+
+</div>
+
+
+<div class="alert">
+
+<div class="alert-title">
+🟡 Motores en espera
+</div>
+
+<p>
+Los motores permanecen detenidos hasta recibir una orden.
+</p>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     INFORMACIÓN
+========================= -->
+
+<h2 class="section-title">
+🪼 Sobre LUMIX
+</h2>
+
+
+<div class="card">
+
+<p style="line-height:1.7;color:#60777c;">
+
+LUMIX combina una estructura inspirada en una medusa con
+sistemas electrónicos de monitoreo. El proyecto contempla
+la recolección de residuos flotantes, el monitoreo de
+parámetros del agua y el registro de información mediante
+un sistema electrónico.
+
+</p>
+
+<br>
+
+<p style="line-height:1.7;color:#60777c;">
+
+Esta plataforma será utilizada para visualizar la información
+proporcionada por el robot y facilitar el seguimiento de
+sus condiciones de funcionamiento.
+
+</p>
+
+</div>
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<h2>🪼 LUMIX</h2>
+
+<p>
+Tecnología inteligente para el monitoreo y cuidado del agua.
+</p>
+
+<br>
+
+<p>
+Proyecto desarrollado por el equipo LUMIX
+</p>
+
+</footer>
+
+
+<script>
+
+/*
+=====================================================
+     FUNCIONES DE LA PÁGINA
+=====================================================
+*/
+
+function activarCamara(){
+
+    alert(
+        "La cámara estará disponible cuando conectemos la ESP32-CAM con la plataforma de monitoreo."
+    );
+
+}
+
+
+/*
+=====================================================
+     ACTUALIZACIÓN DE DATOS
+=====================================================
+
+Por ahora la página utiliza datos de demostración.
+
+Cuando conectemos la ESP32-CAM podremos reemplazar
+esta sección por comunicación con el robot.
+*/
+
+console.log("LUMIX iniciado correctamente");
+
+console.log("Modo: demostración");
+
+</script>
+
+
+</body>
+</html>
